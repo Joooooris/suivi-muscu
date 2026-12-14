@@ -1,0 +1,58 @@
+# Mise en ligne automatique sur GitHub Pages.
+# À chaque envoi (« push ») sur la branche main, GitHub :
+#   1. installe les dépendances et prépare la version publiée de l'app (dossier dist) ;
+#   2. la publie sur https://<ton-pseudo>.github.io/suivi-muscu/
+# On peut aussi la relancer à la main : onglet Actions > « Mise en ligne » > Run workflow.
+
+name: Mise en ligne
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Droits nécessaires pour publier sur GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Une seule mise en ligne à la fois (la plus récente gagne)
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v5
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Construire l'app
+        run: npm run build
+
+      - name: Préparer la publication
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - name: Publier sur GitHub Pages
+        id: publication
+        uses: actions/deploy-pages@v4

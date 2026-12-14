@@ -1,0 +1,988 @@
+/* =====================================================================
+   STYLE DE L'APPLICATION — mode sombre, gros boutons faciles à toucher
+   Pour changer les couleurs, il suffit de modifier les variables ci-dessous.
+   ===================================================================== */
+
+:root {
+  --fond: #0f1115;
+  --surface: #1a1d24;
+  --surface-2: #252a34;
+  --bordure: #2f3542;
+  --texte: #eef0f4;
+  --texte-discret: #9aa1b0;
+  --accent: #22c55e; /* vert : actions principales, éléments sélectionnés */
+  --texte-sur-accent: #052e14;
+  --danger: #ef4444;
+  --rayon: 14px;
+  --hauteur-bouton: 54px; /* taille minimale d'un bouton : facile à toucher */
+  --hauteur-onglets: 64px;
+  --hauteur-chrono: 124px;
+
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--texte);
+  background: var(--fond);
+  -webkit-tap-highlight-color: transparent; /* pas de flash gris au toucher sur iPhone */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--fond);
+}
+
+h1 {
+  font-size: 1.7rem;
+  margin: 0.4rem 0 1rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+/* Zone de la page. Les "safe-area" évitent l'encoche et la barre du bas de l'iPhone. */
+.contenu {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 12px) 16px
+    calc(var(--hauteur-onglets) + env(safe-area-inset-bottom) + 24px);
+}
+
+.texte-discret {
+  color: var(--texte-discret);
+}
+
+/* ─── Boutons ─────────────────────────────────────────────────────── */
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.bouton {
+  display: block;
+  width: 100%;
+  min-height: var(--hauteur-bouton);
+  padding: 0 18px;
+  border: none;
+  border-radius: var(--rayon);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.bouton:active {
+  transform: scale(0.98);
+}
+
+.bouton.principal {
+  background: var(--accent);
+  color: var(--texte-sur-accent);
+}
+
+.bouton.secondaire {
+  background: var(--surface-2);
+}
+
+.bouton.danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+.bouton.petit {
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+}
+
+.bouton-icone {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-size: 1.1rem;
+}
+
+/* ─── Puces de choix ──────────────────────────────────────────────── */
+.puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.puce {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--bordure);
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+.puce.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--texte-sur-accent);
+  font-weight: 600;
+}
+
+/* Rangée de puces qui défile horizontalement au doigt (filtres) */
+.defilant {
+  overflow-x: auto;
+  margin: 4px -16px 8px;
+  padding: 4px 16px;
+  scrollbar-width: none;
+}
+
+.defilant .puces {
+  flex-wrap: nowrap;
+}
+
+/* ─── Listes ──────────────────────────────────────────────────────── */
+.groupe {
+  margin-top: 20px;
+}
+
+.titre-groupe {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texte-discret);
+  margin-bottom: 8px;
+}
+
+.liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--rayon);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.liste > li + li {
+  border-top: 1px solid var(--bordure);
+}
+
+.ligne {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 16px;
+  border: none;
+  background: transparent;
+  text-align: left;
+}
+
+.ligne:active {
+  background: var(--surface-2);
+}
+
+.ligne-titre {
+  display: block;
+  font-weight: 600;
+}
+
+.ligne-detail {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--texte-discret);
+}
+
+.ligne-archivee {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.groupe > .liste {
+  margin-top: 8px;
+}
+
+/* ─── Formulaires ─────────────────────────────────────────────────── */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.formulaire .bouton {
+  margin-bottom: 0;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.champ > span {
+  font-size: 0.9rem;
+  color: var(--texte-discret);
+}
+
+/* 16px minimum : sinon l'iPhone zoome automatiquement sur le champ */
+input,
+textarea,
+select {
+  font: inherit;
+  font-size: max(16px, 1rem);
+  color: var(--texte);
+  background: var(--surface-2);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  min-height: var(--hauteur-bouton);
+  padding: 0 14px;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.aide {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--texte-discret);
+}
+
+.erreur {
+  margin: 0;
+  color: var(--danger);
+}
+
+.reglage-duree {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.reglage-duree .bouton {
+  margin: 0;
+}
+
+/* ─── Panneau (modale) ────────────────────────────────────────────── */
+.modale-fond {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.modale {
+  width: 100%;
+  max-width: 640px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  padding: 16px 16px calc(env(safe-area-inset-bottom) + 20px);
+  background: var(--surface);
+  border-radius: 20px 20px 0 0;
+  animation: monter 0.2s ease-out;
+}
+
+@keyframes monter {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+.modale-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+/* ─── Barre d'onglets ─────────────────────────────────────────────── */
+.barre-onglets {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  height: calc(var(--hauteur-onglets) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--surface);
+  border-top: 1px solid var(--bordure);
+}
+
+.onglet {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 0.72rem;
+  color: var(--texte-discret);
+  text-decoration: none;
+}
+
+.onglet-icone {
+  font-size: 1.35rem;
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+
+.onglet.active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.onglet.active .onglet-icone {
+  filter: none;
+  opacity: 1;
+}
+
+/* =====================================================================
+   SÉANCE
+   ===================================================================== */
+
+.sous-titre {
+  margin: -0.8rem 0 1rem;
+}
+
+/* "lundi 14 décembre" → "Lundi 14 décembre" (majuscule à la première lettre seulement) */
+.sous-titre::first-letter {
+  text-transform: uppercase;
+}
+
+.bandeau-succes {
+  padding: 12px 16px;
+  border-radius: var(--rayon);
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Bloc à fond gris (en-tête de séance, carte d'exercice…) */
+.carte {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: var(--rayon);
+  background: var(--surface);
+}
+
+.carte .bouton {
+  margin-bottom: 0;
+}
+
+.deux-colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.deux-colonnes input {
+  width: 100%;
+}
+
+textarea {
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+.actions-seance {
+  margin-top: 24px;
+}
+
+/* ─── Carte d'un exercice ─────────────────────────────────────────── */
+.carte-exercice.terminee {
+  outline: 1px solid rgba(34, 197, 94, 0.5);
+}
+
+.carte-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.carte-entete h2 {
+  font-size: 1.2rem;
+}
+
+.carte-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.carte-actions .bouton-icone {
+  width: 38px;
+  height: 38px;
+  font-size: 1rem;
+}
+
+button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Les 4 réglages communs : Séries / Reps / Charge / Repos */
+.grille-compteurs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+}
+
+.compteur-libelle {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--texte-discret);
+  margin-bottom: 4px;
+}
+
+.compteur-ligne {
+  display: grid;
+  grid-template-columns: 46px 1fr 46px;
+  align-items: center;
+  background: var(--surface-2);
+  border-radius: var(--rayon);
+}
+
+.compteur-ligne button {
+  height: 48px;
+  border: none;
+  background: transparent;
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+
+.compteur-valeur {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
+/* Lignes des séries : numéro | reps | charge | coche */
+.series {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.serie {
+  display: grid;
+  grid-template-columns: 40px 1fr 1fr 56px;
+  gap: 8px;
+  align-items: center;
+}
+
+.serie.entete {
+  font-size: 0.78rem;
+  color: var(--texte-discret);
+  text-align: center;
+}
+
+.serie-numero {
+  text-align: center;
+  font-weight: 700;
+  color: var(--texte-discret);
+}
+
+.champ-nombre {
+  width: 100%;
+  min-width: 0;
+  padding: 0 6px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.serie.faite .champ-nombre {
+  opacity: 0.55;
+}
+
+/* Gros bouton pour cocher une série */
+.coche {
+  height: var(--hauteur-bouton);
+  border: 2px solid var(--bordure);
+  border-radius: var(--rayon);
+  background: transparent;
+  color: var(--texte-discret);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.coche.faite {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--texte-sur-accent);
+}
+
+/* Liste avec une action à droite (modèles) */
+.ligne-avec-action {
+  display: flex;
+  align-items: center;
+  padding-right: 12px;
+}
+
+.ligne-avec-action .ligne {
+  flex: 1;
+  min-width: 0;
+}
+
+.ligne-avec-action .ligne-detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.recherche {
+  width: 100%;
+  margin-bottom: 4px;
+}
+
+/* =====================================================================
+   HISTORIQUE
+   ===================================================================== */
+
+/* Les liens de liste ressemblent aux boutons de liste */
+a.ligne {
+  color: inherit;
+  text-decoration: none;
+}
+
+.date-ligne {
+  color: var(--accent);
+  margin-right: 8px;
+}
+
+.bandeau-lien {
+  display: block;
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+
+select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  /* petite flèche dessinée à droite */
+  background-image: linear-gradient(45deg, transparent 50%, var(--texte-discret) 50%),
+    linear-gradient(135deg, var(--texte-discret) 50%, transparent 50%);
+  background-position:
+    calc(100% - 22px) 50%,
+    calc(100% - 16px) 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 40px;
+}
+
+.lien-retour {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.note {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--surface);
+  white-space: pre-wrap; /* garde les retours à la ligne de la note */
+}
+
+.carte .note {
+  margin: 0;
+  background: var(--surface-2);
+}
+
+.detail-series {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.detail-series li {
+  display: grid;
+  grid-template-columns: 32px 1fr 1.4fr auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 40px;
+}
+
+.detail-series li + li {
+  border-top: 1px solid var(--bordure);
+}
+
+.detail-statut {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.detail-series .non-faite {
+  color: var(--texte-discret);
+}
+
+.detail-series .non-faite .detail-statut {
+  color: var(--texte-discret);
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
+.titre-avec-lien {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.lien-progres {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* =====================================================================
+   PROGRÈS
+   ===================================================================== */
+
+.titre-section {
+  margin: 24px 0 10px;
+}
+
+/* Tuiles des records */
+.tuiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.tuile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px;
+  border-radius: var(--rayon);
+  background: var(--surface);
+}
+
+/* Nombre impair de tuiles : la dernière prend toute la largeur */
+.tuile:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.tuile-libelle {
+  font-size: 0.8rem;
+  color: var(--texte-discret);
+}
+
+.tuile-valeur {
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.tuile-detail {
+  font-size: 0.8rem;
+  color: var(--texte-discret);
+}
+
+.choix-mesure {
+  margin-bottom: 12px;
+}
+
+.graphique {
+  margin: 0 -6px;
+}
+
+.graphique-vide {
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--texte-discret);
+}
+
+.info-bulle {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--fond);
+  border: 1px solid var(--bordure);
+  color: var(--texte);
+}
+
+.info-bulle-date {
+  font-size: 0.78rem;
+  color: var(--texte-discret);
+}
+
+.resume-evolution {
+  margin: 0;
+  text-align: center;
+}
+
+.tableau-valeurs {
+  margin-top: 4px;
+}
+
+.tableau-valeurs summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tableau-valeurs table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+}
+
+.tableau-valeurs th,
+.tableau-valeurs td {
+  padding: 8px 4px;
+  text-align: right;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.tableau-valeurs th:first-child,
+.tableau-valeurs td:first-child {
+  text-align: left;
+}
+
+.tableau-valeurs th {
+  font-weight: 600;
+  color: var(--texte-discret);
+  font-size: 0.8rem;
+}
+
+/* =====================================================================
+   SAUVEGARDE
+   ===================================================================== */
+
+.derniere-sauvegarde {
+  margin: 0;
+}
+
+.carte .bandeau-succes,
+.carte .erreur {
+  margin: 0;
+}
+
+/* Rappel discret en haut de page */
+.rappel-sauvegarde {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: var(--rayon);
+  border: 1px solid var(--bordure);
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
+.rappel-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* =====================================================================
+   CHRONO
+   ===================================================================== */
+
+.contenu.avec-chrono {
+  padding-bottom: calc(
+    var(--hauteur-onglets) + var(--hauteur-chrono) + env(safe-area-inset-bottom) + 24px
+  );
+}
+
+.barre-chrono {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--hauteur-onglets) + env(safe-area-inset-bottom));
+  z-index: 15;
+  height: var(--hauteur-chrono);
+  padding: 10px 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-top: 1px solid var(--bordure);
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Barre de progression en fond */
+.chrono-progression {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 4px;
+  background: var(--accent);
+  transition: width 0.25s linear;
+}
+
+.chrono-ligne {
+  display: grid;
+  grid-template-columns: 72px 1fr 72px 48px;
+  gap: 8px;
+  align-items: center;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.bouton-chrono {
+  height: 52px;
+  border: none;
+  border-radius: var(--rayon);
+  background: var(--surface);
+  font-weight: 700;
+}
+
+.chrono-temps {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.chrono-chiffres {
+  font-size: 2rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums; /* chiffres de même largeur : ça ne "saute" pas */
+}
+
+.chrono-legende {
+  font-size: 0.75rem;
+  color: var(--texte-discret);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chrono-presets {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.puce.petite {
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 0.85rem;
+}
+
+/* Fin du repos : la barre clignote en vert */
+.barre-chrono.termine {
+  animation: clignote 0.8s ease-in-out infinite alternate;
+}
+
+.barre-chrono.termine .chrono-chiffres {
+  color: var(--accent);
+}
+
+@keyframes clignote {
+  to {
+    background: #14532d;
+  }
+}
+
+/* =====================================================================
+   RÉGLAGES
+   ===================================================================== */
+
+.interrupteur {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 10px 16px;
+}
+
+/* Interrupteur dessiné à partir d'une case à cocher */
+.interrupteur input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  position: relative;
+  width: 52px;
+  height: 32px;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--bordure);
+  transition: background 0.2s;
+}
+
+.interrupteur input::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.2s;
+}
+
+.interrupteur input:checked {
+  background: var(--accent);
+}
+
+.interrupteur input:checked::after {
+  transform: translateX(20px);
+}
+
+.liste > .interrupteur + .interrupteur {
+  border-top: 1px solid var(--bordure);
+}
+
+.etapes {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.etapes li + li {
+  margin-top: 4px;
+}
+
+section > .carte {
+  margin-top: 16px;
+}
