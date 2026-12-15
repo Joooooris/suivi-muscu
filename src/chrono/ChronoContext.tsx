@@ -73,9 +73,9 @@ export function ChronoProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!etat || !termine || finDejaSignalee.current === etat.finA) return;
     finDejaSignalee.current = etat.finA;
-    if (reglages.son) jouerBip();
+    if (reglages.son) jouerBip(reglages.sonMemeEnSilencieux);
     if (reglages.vibration) vibrer();
-  }, [etat, termine, reglages.son, reglages.vibration]);
+  }, [etat, termine, reglages.son, reglages.sonMemeEnSilencieux, reglages.vibration]);
 
   // Masque la barre un moment après la fin
   useEffect(() => {

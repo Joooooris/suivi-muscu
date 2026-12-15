@@ -11,7 +11,7 @@ export default function ReglagesPage() {
 
   function testerSignal() {
     preparerSon();
-    if (r.son) jouerBip();
+    if (r.son) jouerBip(r.sonMemeEnSilencieux);
     if (r.vibration) vibrer();
   }
 
@@ -34,6 +34,14 @@ export default function ReglagesPage() {
           valeur={r.son}
           onChange={(v) => void modifierReglages({ son: v })}
         />
+        {r.son && (
+          <Interrupteur
+            libelle="Sonner même en mode silencieux"
+            detail="Ta musique peut se mettre en pause au moment du bip"
+            valeur={r.sonMemeEnSilencieux}
+            onChange={(v) => void modifierReglages({ sonMemeEnSilencieux: v })}
+          />
+        )}
         <Interrupteur
           libelle="Vibration à la fin du repos"
           detail="Android seulement : l'iPhone ne le permet pas aux apps web"

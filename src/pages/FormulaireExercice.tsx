@@ -10,6 +10,7 @@ import {
   supprimerExercice,
 } from '../db/exercices';
 import { formaterDuree, GROUPES, MATERIELS, PRESETS_REPOS } from '../lib/libelles';
+import { oublierHistoriqueSaisie } from '../lib/saisie';
 import type { Exercice, GroupeMusculaire, Materiel } from '../types';
 
 interface Props {
@@ -80,6 +81,7 @@ export default function FormulaireExercice({ exercice, onFermer }: Props) {
             placeholder="ex. Tirage vertical"
             autoFocus={!exercice}
             autoCapitalize="sentences"
+            onBlur={(e) => oublierHistoriqueSaisie(e.target)}
           />
         </label>
 

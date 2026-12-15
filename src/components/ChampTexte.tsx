@@ -3,7 +3,8 @@
 // Il garde son propre texte pendant la saisie : sinon, le temps que la base
 // de données réponde, des lettres pourraient sauter ou le curseur se déplacer.
 
-import { useEffect, useState, type ChangeEvent } from 'react';
+import { useEffect, useState, type ChangeEvent, type FocusEvent } from 'react';
+import { fermerClavierSurEntree, oublierHistoriqueSaisie } from '../lib/saisie';
 
 interface Props {
   valeur: string;
@@ -27,7 +28,10 @@ export default function ChampTexte({ valeur, onChange, libelle, placeholder, mul
     placeholder,
     'aria-label': libelle,
     onFocus: () => setEnSaisie(true),
-    onBlur: () => setEnSaisie(false),
+    onBlur: (e: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      oublierHistoriqueSaisie(e.target); // évite « Annuler la saisie » en secouant l'iPhone
+      setEnSaisie(false);
+    },
     onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       setTexte(e.target.value);
       onChange(e.target.value);
@@ -37,6 +41,12 @@ export default function ChampTexte({ valeur, onChange, libelle, placeholder, mul
   return multiligne ? (
     <textarea rows={2} {...proprietes} />
   ) : (
-    <input type="text" autoCapitalize="sentences" {...proprietes} />
+    <input
+      type="text"
+      autoCapitalize="sentences"
+      enterKeyHint="done"
+      onKeyDown={fermerClavierSurEntree}
+      {...proprietes}
+    />
   );
 }

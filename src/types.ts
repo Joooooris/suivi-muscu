@@ -94,6 +94,7 @@ export interface Reglages {
   chronoAuto: boolean; // lancer le repos dès qu'on coche une série
   vibration: boolean;
   son: boolean;
+  sonMemeEnSilencieux: boolean; // le bip sonne même si l'iPhone est en mode silencieux
   minuteurIphone: boolean; // afficher le bouton qui lance le minuteur de l'iPhone
   nomRaccourci: string; // nom du Raccourci Apple qui démarre ce minuteur
   derniereSauvegarde?: Timestamp; // pour le rappel « plus de 2 semaines »

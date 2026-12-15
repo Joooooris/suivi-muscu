@@ -209,7 +209,8 @@ powershell -ExecutionPolicy Bypass -File scripts\generer-icones.ps1
 ## 7. Ce que l'iPhone ne permet pas
 
 - **Vibration** : Apple ne l'autorise pas aux apps web. Elle marche sur Android.
-- **Son à la fin du repos** : seulement si l'app est affichée à l'écran. Il est coupé si l'iPhone est en mode silencieux ou verrouillé. Utilise le minuteur de l'iPhone (partie 4) si tu verrouilles l'écran entre les séries.
+- **Son à la fin du repos** : seulement si l'app est affichée à l'écran, pas écran verrouillé. En mode silencieux, l'option **Réglages → Sonner même en mode silencieux** (activée par défaut) fait passer le bip. En contrepartie, ta musique peut se mettre en pause au moment du bip. Si tu verrouilles l'écran entre les séries, utilise le minuteur de l'iPhone (partie 4).
+- **« Annuler la saisie » en secouant le téléphone** : c'est une fonction de l'iPhone. L'app efface l'historique de frappe dès que tu quittes un champ, ce qui devrait éviter la pop-up. Si elle apparaît encore, tu peux couper cette fonction pour tout le téléphone : **Réglages de l'iPhone → Accessibilité → Toucher → Secouer pour annuler**.
 - **Chrono écran verrouillé** : il ne sonne pas, mais il reste juste. Il repart de l'heure de fin prévue, donc en rouvrant l'app tu vois le temps exact restant.
 - **Écran toujours allumé** pendant une séance : demandé à l'iPhone, qui l'accepte selon la version d'iOS.
 

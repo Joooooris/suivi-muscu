@@ -5,6 +5,7 @@
 
 import { useEffect, useState } from 'react';
 import { arrondir, formaterNombre, lireNombre } from '../lib/nombres';
+import { fermerClavierSurEntree, oublierHistoriqueSaisie } from '../lib/saisie';
 
 interface Props {
   valeur: number | undefined;
@@ -55,7 +56,14 @@ export default function ChampNombre({
       value={texte}
       onFocus={(e) => e.target.select()}
       onChange={(e) => auChangement(e.target.value)}
-      onBlur={() => setTexte(formaterNombre(valeur))}
+      enterKeyHint="done"
+      onKeyDown={fermerClavierSurEntree}
+      onBlur={(e) => {
+        const propre = formaterNombre(valeur);
+        e.target.value = propre;
+        oublierHistoriqueSaisie(e.target); // évite « Annuler la saisie » en secouant l'iPhone
+        setTexte(propre);
+      }}
     />
   );
 }

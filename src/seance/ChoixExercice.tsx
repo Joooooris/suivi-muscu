@@ -6,6 +6,7 @@ import Modale from '../components/Modale';
 import { db } from '../db/database';
 import { trierParNom } from '../db/exercices';
 import { GROUPES, libelleMateriel } from '../lib/libelles';
+import { oublierHistoriqueSaisie } from '../lib/saisie';
 import type { Exercice } from '../types';
 
 /** "Développé" → "developpe" : pour chercher sans se soucier des accents ni des majuscules */
@@ -44,6 +45,7 @@ export default function ChoixExercice({ onChoisir, onFermer }: Props) {
         aria-label="Rechercher un exercice"
         value={recherche}
         onChange={(e) => setRecherche(e.target.value)}
+        onBlur={(e) => oublierHistoriqueSaisie(e.target)}
       />
 
       {sections.length === 0 && <p className="texte-discret">Aucun exercice trouvé.</p>}

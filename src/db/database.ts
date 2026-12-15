@@ -30,6 +30,7 @@ export const REGLAGES_PAR_DEFAUT: Reglages = {
   chronoAuto: true,
   vibration: true,
   son: true,
+  sonMemeEnSilencieux: true,
   minuteurIphone: false,
   nomRaccourci: 'Repos muscu',
 };
